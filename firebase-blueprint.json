@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "StorefrontConfig": {
+      "title": "StorefrontConfig",
+      "description": "Configuration complète de la boutique (thème, logo, typographie, animations, sections et bannières).",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "logoUrl": { "type": "string", "maxLength": 250000 },
+        "theme": { "type": "object" },
+        "typography": { "type": "object" },
+        "animations": { "type": "object" },
+        "sections": { "type": "array" },
+        "bestSellerIds": { "type": "array" },
+        "latestCollectionIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["brandName", "theme", "typography", "animations", "sections", "updatedAt", "updatedBy"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Maillot de football ou T-shirt streetwear du catalogue.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "category": { "type": "string", "enum": ["clubs", "nationals", "tshirts", "streetwear"] },
+        "isNew": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "images": { "type": "array" },
+        "views": { "type": "object" },
+        "sizes": { "type": "array" },
+        "colors": { "type": "array" },
+        "teamOrCollection": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "season": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "edition": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "stock": { "type": "number" },
+        "customizable": { "type": "boolean" },
+        "customizationFee": { "type": "number" },
+        "sizeGuideType": { "type": "string", "enum": ["jersey", "tshirt"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "category", "isNew", "isBestSeller", "price", "images", "views", "sizes", "colors", "teamOrCollection", "season", "edition", "stock", "customizable", "customizationFee", "sizeGuideType", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Commande client passée sur la boutique.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "shippingAddress": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "postalCode": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["confirmed", "preparing", "shipped", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerEmail", "customerName", "shippingAddress", "city", "postalCode", "phone", "items", "subtotal", "discount", "total", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Profil privé contenant les coordonnées personnelles du client.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Abonné à la newsletter de la boutique.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/storefront/{docId}": {
+      "schema": { "$ref": "#/entities/StorefrontConfig" },
+      "description": "Documents 'published' (public) et 'draft' (admin uniquement) de la boutique."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalogue public des maillots de football et T-shirts streetwear."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Commandes clients protégées par propriétaire et administrateur."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Données personnelles isolées du client."
+    },
+    "/newsletter/{subId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Inscriptions newsletter."
+    }
+  }
+}

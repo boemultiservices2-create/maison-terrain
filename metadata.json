@@ -1,0 +1,8 @@
+{
+  "name": "MAISON TERRAIN",
+  "description": "Boutique haut de gamme spécialisée dans les maillots de football et T-shirts streetwear, équipée d'un éditeur visuel complet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mt-bg: #f8f8f6;
+  --mt-surface: #ffffff;
+  --mt-surface-alt: #f1f0ec;
+  --mt-text: #111113;
+  --mt-muted: #64646b;
+  --mt-border: rgba(17, 17, 19, 0.09);
+  --mt-accent: #1d4ed8;
+  --mt-accent-text: #ffffff;
+  --mt-font-display: 'Outfit', sans-serif;
+  --mt-font-body: 'Plus Jakarta Sans', sans-serif;
+  --mt-anim-duration: 240ms;
+  --mt-anim-lift: -2px;
+}
+
+body {
+  font-family: var(--mt-font-body);
+  background-color: var(--mt-bg);
+  color: var(--mt-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--mt-font-display);
+}
+
+.font-body {
+  font-family: var(--mt-font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes mtFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mt-anim-enter {
+  animation: mtFadeSlideUp var(--mt-anim-duration) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mt-card-hover {
+  transition: transform var(--mt-anim-duration) cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow var(--mt-anim-duration) cubic-bezier(0.16, 1, 0.3, 1),
+    border-color var(--mt-anim-duration) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mt-card-hover:hover {
+  transform: translateY(var(--mt-anim-lift));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-anim-enter {
+    animation: none;
+  }
+  .mt-card-hover,
+  .mt-card-hover:hover {
+    transition: none;
+    transform: none;
+  }
+}
